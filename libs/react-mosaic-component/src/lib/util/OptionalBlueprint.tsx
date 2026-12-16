@@ -5,7 +5,7 @@ import { kebabCase } from 'lodash-es';
 import * as React from 'react';
 import { MosaicContext } from '../contextTypes';
 
-// eslint-disable-next-line @typescript-eslint/no-namespace
+// oxlint-disable-next-line typescript/no-namespace
 export namespace OptionalBlueprint {
   export const Icon = ({
     icon,

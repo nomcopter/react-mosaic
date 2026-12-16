@@ -167,8 +167,8 @@ docs: add migration guide from v6 to v7
 
 This project uses:
 
-- **ESLint** for code linting
-- **Prettier** for code formatting (via ESLint)
+- **oxlint** for code linting
+- **Prettier** for code formatting
 - **TypeScript** for type checking
 
 Code style is enforced automatically. Run these commands:

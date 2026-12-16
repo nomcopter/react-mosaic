@@ -1,5 +1,4 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const typedocSidebar: unknown[] = require('./docs/api/typedoc-sidebar.cjs');
 
 // The docs sidebar combines hand-authored guide content with the

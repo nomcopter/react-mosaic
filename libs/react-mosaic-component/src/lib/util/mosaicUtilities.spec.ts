@@ -181,7 +181,7 @@ describe('mosaicUtilities', () => {
     });
     it('should return a split node for more than one leaf', () => {
       const tree = createBalancedTreeFromLeaves([1, 2]);
-      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       expect(isSplitNode(tree)).to.be.true;
     });
     it('should return a single leaf when provided one leaf', () => {

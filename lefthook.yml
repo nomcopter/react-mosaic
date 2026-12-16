@@ -1,6 +1,15 @@
 # Lefthook configuration for react-mosaic
 # https://github.com/evilmartians/lefthook
 
+pre-commit:
+  skip:
+    - merge
+    - rebase
+  commands:
+    lint:
+      glob: '*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}'
+      run: npx oxlint --quiet {staged_files}
+
 commit-msg:
   commands:
     commitlint:

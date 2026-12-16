@@ -439,7 +439,6 @@ export const MosaicTabs = <T extends MosaicKey>({
   });
 
   // Drop target for the tab content area - blocks individual window drop targets
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [, connectDropTarget] = useDrop({
     accept: MosaicDragType.WINDOW,
     canDrop: () => {

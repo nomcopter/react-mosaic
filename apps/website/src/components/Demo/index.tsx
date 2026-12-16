@@ -17,7 +17,6 @@ import React, { useCallback, useMemo, useState } from 'react';
 // fine to keep as a static import.
 import './demo.css';
 
-// eslint-disable-next-line @nx/enforce-module-boundaries
 import packageJson from '../../../../../libs/react-mosaic-component/package.json';
 
 import {

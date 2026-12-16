@@ -10,7 +10,7 @@ npm install            # install dependencies
 npm start              # Docusaurus site + hot-reloading demo (nx run website:start)
 
 npm test               # all tests (nx run-many -t test)
-npm run lint           # lint (nx run-many -t lint)
+npm run lint           # lint (oxlint, rules in .oxlintrc.json)
 npm run format         # nx format:write
 
 npm run build:lib      # build the library → dist/libs/react-mosaic-component/
