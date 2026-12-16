@@ -4,6 +4,7 @@ name: Publish
 on:
   release:
     types: [published] # Triggers when a GitHub Release is published
+  workflow_dispatch: # Retry a failed publish without a new release
 
 jobs:
   publish-npm:
@@ -11,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # needed for provenance data generation
+      id-token: write # needed for npm trusted publishing and provenance
     timeout-minutes: 10
     steps:
       - name: Checkout repository
@@ -22,7 +23,7 @@ jobs:
       - name: Install Node
         uses: actions/setup-node@v6
         with:
-          node-version-file: '.node-version'
+          node-version: '24' # trusted publishing needs npm 11.5.1+, Node 22 ships npm 10
           registry-url: https://registry.npmjs.org/
           cache: 'npm'
 
@@ -38,5 +39,4 @@ jobs:
         run: npx nx release publish --access public
         shell: bash
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
