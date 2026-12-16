@@ -17,6 +17,7 @@ import type {
 } from '../types';
 import {
   getAndAssertNodeAtPathExists,
+  getLeaves,
   getNodeAtPath,
   getParentAndChildIndex,
   isSplitNode,
@@ -293,29 +294,24 @@ export function createDragToUpdates<T extends MosaicKey>(
         );
       }
 
-      // Add the dragged node as a new tab
-      if (dropInfo.type === 'tab-reorder') {
-        // Insert at specific index
-        const newTabs = [...destinationAfterRemoval.tabs];
-        newTabs.splice(dropInfo.insertIndex, 0, sourceNode as T);
+      // A dragged tab group adds its tabs, because a tab can only hold a leaf
+      const newTabs = [...destinationAfterRemoval.tabs];
+      const insertIndex =
+        dropInfo.type === 'tab-reorder' ? dropInfo.insertIndex : newTabs.length;
+      newTabs.splice(insertIndex, 0, ...getLeaves(sourceNode));
 
-        updates.push({
-          path: adjustedDestinationPath,
-          spec: {
-            tabs: { $set: newTabs },
-            activeTabIndex: { $set: dropInfo.insertIndex }, // Make the inserted tab active
+      updates.push({
+        path: adjustedDestinationPath,
+        spec: {
+          tabs: { $set: newTabs },
+          // Make the dragged window, or the dragged group's active tab, active
+          activeTabIndex: {
+            $set:
+              insertIndex +
+              (isTabsNode(sourceNode) ? sourceNode.activeTabIndex : 0),
           },
-        });
-      } else {
-        // Add to end
-        updates.push({
-          path: adjustedDestinationPath,
-          spec: {
-            tabs: { $push: [sourceNode as T] },
-            activeTabIndex: { $set: destinationAfterRemoval.tabs.length },
-          },
-        });
-      }
+        },
+      });
 
       return updates;
     }

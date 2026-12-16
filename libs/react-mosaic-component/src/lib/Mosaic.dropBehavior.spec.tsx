@@ -390,6 +390,35 @@ describe('Mosaic dropBehavior: tab groups, cancels and active tabs', () => {
     },
   );
 
+  it.each([
+    ['the tab bar', '.mosaic-tab-bar', ['b', 'c', 'e', 'f']],
+    ['a position between tabs', '.tab-drop-target', ['e', 'f', 'b', 'c']],
+  ])(
+    'merges a tab group dropped on %s of another group',
+    async (_name, target, tabs) => {
+      const { container, onRelease } = renderControlled({
+        type: 'split',
+        direction: 'row',
+        children: [
+          { type: 'tabs', tabs: ['b', 'c'], activeTabIndex: 0 },
+          { type: 'tabs', tabs: ['e', 'f'], activeTabIndex: 0 },
+        ],
+      });
+      await flush();
+
+      await dragAndDrop(
+        container.querySelectorAll('.mosaic-tab-drag-button')[1],
+        query(container, target),
+      );
+
+      expect(onRelease).toHaveBeenCalledTimes(1);
+      expect(onRelease).toHaveBeenCalledWith(
+        { type: 'tabs', tabs, activeTabIndex: tabs.indexOf('e') },
+        expect.objectContaining({ type: 'drop' }),
+      );
+    },
+  );
+
   it.each<[MosaicDropBehavior | undefined]>([[undefined], ['swap']])(
     'a cancelled window drag gives a controlled parent its sizes back (%s)',
     async (mode) => {

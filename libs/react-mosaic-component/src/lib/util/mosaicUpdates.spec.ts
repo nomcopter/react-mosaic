@@ -351,6 +351,46 @@ describe('createDragToUpdates when the removal moves the destination', () => {
   });
 });
 
+describe('createDragToUpdates when dragging a tab group into another one', () => {
+  const tree: MosaicNode<string> = {
+    type: 'split',
+    direction: 'row',
+    children: [
+      { type: 'tabs', tabs: ['a', 'b'], activeTabIndex: 1 },
+      { type: 'tabs', tabs: ['c', 'd'], activeTabIndex: 0 },
+    ],
+  };
+
+  it('adds its tabs at the end and keeps its active tab active', () => {
+    expect(
+      updateTree(
+        tree,
+        createDragToUpdates(tree, [0], [1], { type: 'tab-container' }),
+      ),
+    ).toEqual({
+      type: 'tabs',
+      tabs: ['c', 'd', 'a', 'b'],
+      activeTabIndex: 3,
+    });
+  });
+
+  it('inserts its tabs in order at the dropped position', () => {
+    expect(
+      updateTree(
+        tree,
+        createDragToUpdates(tree, [0], [1], {
+          type: 'tab-reorder',
+          insertIndex: 1,
+        }),
+      ),
+    ).toEqual({
+      type: 'tabs',
+      tabs: ['c', 'a', 'b', 'd'],
+      activeTabIndex: 2,
+    });
+  });
+});
+
 describe('createDropMeta', () => {
   const tree: MosaicNode<string> = {
     type: 'split',
