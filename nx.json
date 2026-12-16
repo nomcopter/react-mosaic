@@ -3,14 +3,22 @@
   "defaultBase": "master",
   "plugins": [
     {
+      "plugin": "@nx/js/typescript",
+      "exclude": ["apps/website/**"],
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
+      }
+    },
+    {
       "plugin": "@nx/react/router-plugin",
       "options": {
         "buildTargetName": "build",
         "devTargetName": "dev",
         "startTargetName": "start",
         "watchDepsTargetName": "watch-deps",
-        "buildDepsTargetName": "build-deps",
-        "typecheckTargetName": "typecheck"
+        "buildDepsTargetName": "build-deps"
       }
     },
     {
@@ -83,5 +91,8 @@
   "neverConnectToCloud": true,
   "migrate": {
     "agentic": false
+  },
+  "affected": {
+    "legacy": true
   }
 }
