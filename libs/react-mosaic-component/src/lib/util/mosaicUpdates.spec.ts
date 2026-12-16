@@ -10,7 +10,7 @@ import {
   createDropMeta,
 } from './mosaicUpdates';
 import { getLeaves, getNodeAtPath } from './mosaicUtilities';
-import { MosaicDropTargetPosition } from '../internalTypes';
+import { DropInfo, MosaicDropTargetPosition } from '../internalTypes';
 // Import the new n-ary types
 
 // The test tree converted to the new n-ary format
@@ -298,6 +298,56 @@ describe('mosaicUpdates', () => {
         });
       });
     });
+  });
+});
+
+describe('createDragToUpdates when the removal moves the destination', () => {
+  const column: MosaicNode<string> = {
+    type: 'split',
+    direction: 'column',
+    children: ['a', { type: 'tabs', tabs: ['b'], activeTabIndex: 0 }],
+    splitPercentages: [70, 30],
+  };
+  const drag = (
+    children: MosaicNode<string>[],
+    source: MosaicPath,
+    destination: MosaicPath,
+    dropInfo: DropInfo,
+  ) => {
+    const tree: MosaicNode<string> = {
+      type: 'split',
+      direction: 'row',
+      children,
+    };
+    return updateTree(
+      tree,
+      createDragToUpdates(tree, source, destination, dropInfo),
+    );
+  };
+
+  it('splits the destination after a split above it collapses', () => {
+    const result = drag([column, 'c'], [1], [0, 1], {
+      type: 'split',
+      position: MosaicDropTargetPosition.RIGHT,
+    });
+
+    expect(result).toMatchObject({
+      ...column,
+      children: ['a', { direction: 'row', children: [{ tabs: ['b'] }, 'c'] }],
+    });
+  });
+
+  it('adds to the destination tab group after an index above it shifts', () => {
+    const other = { type: 'tabs' as const, tabs: ['d'], activeTabIndex: 0 };
+    const result = drag(
+      ['c', column, { ...column, children: ['e', other] }],
+      [0],
+      [1, 1],
+      { type: 'tab-container' },
+    );
+
+    expect(getNodeAtPath(result, [0, 1])).toMatchObject({ tabs: ['b', 'c'] });
+    expect(getNodeAtPath(result, [1, 1])).toBe(other);
   });
 });
 
