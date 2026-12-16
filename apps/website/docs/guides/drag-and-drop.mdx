@@ -137,12 +137,18 @@ function insertAt(
   const split: MosaicNode<string> = {
     type: 'split',
     direction: position === 'left' || position === 'right' ? 'row' : 'column',
-    children: position === 'left' || position === 'top' ? [key, target] : [target, key],
+    children:
+      position === 'left' || position === 'top' ? [key, target] : [target, key],
   };
-  return path.length === 0 ? split : updateTree(tree, [{ path, spec: { $set: split } }]);
+  return path.length === 0
+    ? split
+    : updateTree(tree, [{ path, spec: { $set: split } }]);
 }
 
-function PaletteItem({ panelKey, onDrop }: {
+function PaletteItem({
+  panelKey,
+  onDrop,
+}: {
   panelKey: string;
   onDrop: (key: string, path: MosaicPath, position: Position) => void;
 }) {
@@ -222,7 +228,11 @@ where it was.
 import { useDrop } from 'react-dnd';
 import { MosaicDragType } from 'react-mosaic-component';
 
-function Sidebar({ onPanelDropped }: { onPanelDropped: (key: string) => void }) {
+function Sidebar({
+  onPanelDropped,
+}: {
+  onPanelDropped: (key: string) => void;
+}) {
   const [{ isOver }, drop] = useDrop({
     accept: MosaicDragType.WINDOW,
     drop: (item: { nodeKey?: string }, monitor) => {

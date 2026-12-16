@@ -20,9 +20,7 @@ The type signature is:
 
 ```ts
 type MosaicNode<T extends MosaicKey> =
-  | MosaicSplitNode<T>
-  | MosaicTabsNode<T>
-  | T;
+  MosaicSplitNode<T> | MosaicTabsNode<T> | T;
 
 interface MosaicSplitNode<T> {
   type: 'split';

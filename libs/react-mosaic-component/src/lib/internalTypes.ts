@@ -3,11 +3,7 @@ import { MosaicKey, MosaicPath } from './types';
 /**
  * Edge of a window (or of the root) that a dragged window can be dropped on.
  */
-export type MosaicDropTargetPosition =
-  | 'top'
-  | 'bottom'
-  | 'left'
-  | 'right';
+export type MosaicDropTargetPosition = 'top' | 'bottom' | 'left' | 'right';
 export const MosaicDropTargetPosition = {
   TOP: 'top' as const,
   BOTTOM: 'bottom' as const,
@@ -50,7 +46,7 @@ export interface MosaicDragItem {
  * Describes where a node is dropped; the last argument of `createDragToUpdates`.
  */
 export type DropInfo =
-  | { type: 'split', position: MosaicDropTargetPosition }
+  | { type: 'split'; position: MosaicDropTargetPosition }
   | { type: 'tab-container' }
-  | { type: 'tab-reorder', insertIndex: number }
+  | { type: 'tab-reorder'; insertIndex: number }
   | { type: 'swap' };

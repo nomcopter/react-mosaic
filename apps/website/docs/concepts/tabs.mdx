@@ -78,9 +78,9 @@ strings:
 
 ```tsx
 const canClose: TabCanCloseFunction<string> = (tabKey, tabs) => {
-  if (tabKey === 'home') return 'noClose';       // pinned, no X at all
+  if (tabKey === 'home') return 'noClose'; // pinned, no X at all
   if (tabKey === 'readme') return 'cannotClose'; // protected, X disabled
-  if (tabs.length <= 1) return 'cannotClose';    // don't allow empty group
+  if (tabs.length <= 1) return 'cannotClose'; // don't allow empty group
   return 'canClose';
 };
 ```

@@ -62,11 +62,11 @@ export interface MosaicWindowProps<T extends MosaicKey> {
   draggable?: boolean;
   renderPreview?: (props: MosaicWindowProps<T>) => ReactElement;
   renderToolbar?:
-  | ((
-    props: MosaicWindowProps<T>,
-    draggable: boolean | undefined,
-  ) => ReactElement)
-  | null;
+    | ((
+        props: MosaicWindowProps<T>,
+        draggable: boolean | undefined,
+      ) => ReactElement)
+    | null;
   onDragStart?: () => void;
   onDragEnd?: (type: 'drop' | 'reset') => void;
 }
@@ -153,7 +153,7 @@ export class InternalMosaicWindow<T extends MosaicKey> extends React.Component<
               'additional-controls-open': this.state.additionalControlsOpen,
             },
           )}
-          ref={node => {
+          ref={(node) => {
             this.rootElement.current = node;
             connectDropTarget(node);
           }}
@@ -300,11 +300,11 @@ export class InternalMosaicWindow<T extends MosaicKey> extends React.Component<
       return <MosaicDropTarget position="swap" path={path} fill />;
     }
 
-    const edges = values<MosaicDropTargetPosition>(MosaicDropTargetPosition).map(
-      (position) => (
-        <MosaicDropTarget position={position} path={path} key={position} />
-      ),
-    );
+    const edges = values<MosaicDropTargetPosition>(
+      MosaicDropTargetPosition,
+    ).map((position) => (
+      <MosaicDropTarget position={position} path={path} key={position} />
+    ));
     return dropBehavior === 'split-and-swap'
       ? [...edges, <MosaicDropTarget position="swap" path={path} key="swap" />]
       : edges;
@@ -334,7 +334,7 @@ export class InternalMosaicWindow<T extends MosaicKey> extends React.Component<
 
     const direction: MosaicDirection =
       this.rootElement.current &&
-        this.rootElement.current.offsetWidth >
+      this.rootElement.current.offsetWidth >
         this.rootElement.current.offsetHeight
         ? 'row'
         : 'column';
@@ -542,15 +542,15 @@ function ConnectedInternalMosaicWindow<T extends MosaicKey = string>(
           destinationPath,
           dropResult.tabReorderIndex !== undefined
             ? {
-              type: 'tab-reorder',
-              insertIndex: dropResult.tabReorderIndex,
-            }
+                type: 'tab-reorder',
+                insertIndex: dropResult.tabReorderIndex,
+              }
             : position === undefined
               ? { type: 'tab-container' }
               : {
-                type: 'split',
-                position,
-              },
+                  type: 'split',
+                  position,
+                },
         );
         mosaicActions.updateTree(updates, {
           shouldNormalize: true,
@@ -567,7 +567,11 @@ function ConnectedInternalMosaicWindow<T extends MosaicKey = string>(
       } else {
         // Canceled or invalid drop: put the sizes back as they were before the
         // drag, and let a controlled parent know (it got the hidden tree).
-        restoreAfterCancelledDrag(mosaicActions, ownPath, preDragParent.current);
+        restoreAfterCancelledDrag(
+          mosaicActions,
+          ownPath,
+          preDragParent.current,
+        );
         if (props.onDragEnd) {
           props.onDragEnd('reset');
         }
@@ -605,4 +609,3 @@ export class MosaicWindow<
     );
   }
 }
-

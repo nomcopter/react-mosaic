@@ -472,7 +472,10 @@ export function createSwapUpdates<T extends MosaicKey>(
   const isTabSlot = (path: MosaicPath) =>
     isTabsNode(getNodeAtPath(root, dropRight(path)));
   const isLeaf = (node: MosaicNode<T>) => typeof node !== 'object';
-  if ((isTabSlot(pathA) && !isLeaf(nodeB)) || (isTabSlot(pathB) && !isLeaf(nodeA))) {
+  if (
+    (isTabSlot(pathA) && !isLeaf(nodeB)) ||
+    (isTabSlot(pathB) && !isLeaf(nodeA))
+  ) {
     throw new Error('Cannot swap a split or tab group into a tab group');
   }
 

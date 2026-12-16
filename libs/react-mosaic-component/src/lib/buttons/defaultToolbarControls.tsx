@@ -21,7 +21,12 @@ export const createDefaultTabsControls = (
 ) =>
   React.Children.toArray([
     ...(connectDragSource
-      ? [<TabDragButton connectDragSource={connectDragSource} key="tab-drag-btn" />]
+      ? [
+          <TabDragButton
+            connectDragSource={connectDragSource}
+            key="tab-drag-btn"
+          />,
+        ]
       : []),
     <DefaultAddTabButton path={path} key="tab-add-btn" />,
     <TabSplitButton path={path} key="tab-split-btn" />,

@@ -5,6 +5,7 @@ description: Refactor code for better quality or maintainability
 I'll help you refactor code in the react-mosaic project.
 
 Tell me what you want to refactor:
+
 - A specific file or component
 - A particular pattern or approach
 - Code duplication

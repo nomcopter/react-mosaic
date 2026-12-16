@@ -135,8 +135,9 @@ export interface MosaicBaseProps<T extends MosaicKey> {
   dropBehavior?: MosaicDropBehavior;
 }
 
-export interface MosaicControlledProps<T extends MosaicKey>
-  extends MosaicBaseProps<T> {
+export interface MosaicControlledProps<
+  T extends MosaicKey,
+> extends MosaicBaseProps<T> {
   /**
    * The tree to render.
    * A legacy binary (`first`/`second`) tree is converted on mount and the
@@ -147,8 +148,9 @@ export interface MosaicControlledProps<T extends MosaicKey>
   onChange: (newNode: MosaicNode<T> | null, meta?: MosaicChangeMeta<T>) => void;
 }
 
-export interface MosaicUncontrolledProps<T extends MosaicKey>
-  extends MosaicBaseProps<T> {
+export interface MosaicUncontrolledProps<
+  T extends MosaicKey,
+> extends MosaicBaseProps<T> {
   /**
    * The initial tree to render, can be modified by the user
    */
