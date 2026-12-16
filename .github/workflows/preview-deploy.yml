@@ -33,8 +33,20 @@ jobs:
         env:
           SITE_BASE_URL: /
 
+      # GitHub gives no secrets to PRs from forks, so they can't deploy from
+      # here. preview-deploy-fork.yml picks up this artifact and deploys it.
+      - name: Upload the site of a fork PR
+        if: github.event.pull_request.head.repo.full_name != github.repository
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview-site
+          path: apps/website/build
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Deploy to Cloudflare Pages
         id: deploy
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -42,6 +54,7 @@ jobs:
           command: pages deploy apps/website/build --project-name=react-mosaic --branch=pr-${{ github.event.pull_request.number }}
 
       - name: Update PR comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: preview-deploy

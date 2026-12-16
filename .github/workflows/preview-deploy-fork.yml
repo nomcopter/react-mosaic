@@ -1,0 +1,75 @@
+name: Preview Deploy (forks)
+
+# Publishes the preview of a PR from a fork, built by "Preview Deploy". This
+# runs from master with the Cloudflare token, so it must never check out or run
+# code from the PR. It only uploads the static files that were already built.
+on:
+  workflow_run:
+    workflows: [Preview Deploy]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  deploy-fork-preview:
+    name: Deploy Fork Preview
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      # Ask GitHub for the PR number, anything in the artifact could be faked.
+      # No match means the PR was closed or has newer commits: nothing to do.
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f head="$HEAD" \
+            --jq "map(select(.head.sha == \"$HEAD_SHA\"))[0].number // empty")
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Download the site
+        if: steps.pr.outputs.number
+        uses: actions/download-artifact@v8
+        with:
+          name: preview-site
+          path: site
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      # Cloudflare would run this file on its servers, previews are static only
+      - name: Remove server code
+        if: steps.pr.outputs.number
+        run: rm -rf site/_worker.js
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: steps.pr.outputs.number
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=react-mosaic --branch=pr-${{ steps.pr.outputs.number }}
+
+      - name: Update PR comment
+        if: steps.pr.outputs.number
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: preview-deploy
+          message: |
+            ## Preview Deployment
+
+            | | |
+            |---|---|
+            | **Status** | Deployed |
+            | **URL** | ${{ steps.deploy.outputs.deployment-url }} |
+            | **Commit** | ${{ github.event.workflow_run.head_sha }} |
