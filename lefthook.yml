@@ -6,6 +6,10 @@ pre-commit:
     - merge
     - rebase
   commands:
+    format:
+      glob: '*.{js,jsx,cjs,mjs,ts,tsx,cts,mts,json,md,mdx,css,less,yml,yaml}'
+      run: npx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
     lint:
       glob: '*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}'
       run: npx oxlint --quiet {staged_files}

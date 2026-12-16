@@ -5,12 +5,14 @@ Thank you for your interest in contributing to React Mosaic! This document provi
 ## Development Setup
 
 1. **Fork and Clone**
+
    ```bash
    git clone https://github.com/<your-username>/react-mosaic.git
    cd react-mosaic
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
@@ -111,6 +113,7 @@ git commit --no-verify -m "your message"
 ## Development Workflow
 
 1. **Create a Branch**
+
    ```bash
    git checkout -b feature/your-feature-name
    # or
@@ -123,16 +126,19 @@ git commit --no-verify -m "your message"
    - Update documentation if needed
 
 3. **Run Tests**
+
    ```bash
    npm test
    ```
 
 4. **Run Linter**
+
    ```bash
    npm run lint
    ```
 
 5. **Commit Your Changes**
+
    ```bash
    git add .
    git commit -m "feat: your feature description"
@@ -141,6 +147,7 @@ git commit --no-verify -m "your message"
    The lefthook hook will automatically validate your commit message.
 
 6. **Push and Create PR**
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -168,7 +175,7 @@ docs: add migration guide from v6 to v7
 This project uses:
 
 - **oxlint** for code linting
-- **Prettier** for code formatting
+- **oxfmt** for code formatting
 - **TypeScript** for type checking
 
 Code style is enforced automatically. Run these commands:
