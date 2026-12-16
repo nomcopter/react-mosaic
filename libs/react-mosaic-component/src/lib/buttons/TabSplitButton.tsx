@@ -44,7 +44,7 @@ export class TabSplitButton extends React.PureComponent<TabSplitButtonProps> {
 
     Promise.resolve(mosaicActions.createNode())
       .then((newNode) => {
-        if (!newNode) return;
+        if (newNode == null) return;
 
         // Get current tabs node
         const currentNode = this.getCurrentTabsNode();

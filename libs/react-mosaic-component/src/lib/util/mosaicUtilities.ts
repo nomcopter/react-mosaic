@@ -484,7 +484,7 @@ export function getNodeAtPath<T extends MosaicKey>(
   tree: MosaicNode<T> | null,
   path: MosaicPath,
 ): MosaicNode<T> | null {
-  if (!tree) {
+  if (tree == null) {
     return null;
   }
 

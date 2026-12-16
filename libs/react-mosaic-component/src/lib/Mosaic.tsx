@@ -427,7 +427,7 @@ export class MosaicWithoutDragDropContext<
           return;
         }
         const root = this.getRoot();
-        if (!root) return;
+        if (root == null) return;
         const node = getNodeAtPath(root, path);
         if (node == null) {
           console.error('addTab called on an invalid path.');
