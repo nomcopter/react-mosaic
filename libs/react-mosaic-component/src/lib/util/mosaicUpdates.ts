@@ -236,6 +236,7 @@ export function createDragToUpdates<T extends MosaicKey>(
 
       // Calculate the adjusted destination path after removal
       let adjustedDestinationPath = adjustPathAfterRemoval(
+        root,
         sourcePath,
         destinationPath,
       );
@@ -325,15 +326,15 @@ export function createDragToUpdates<T extends MosaicKey>(
       // Remove the source node
       updates.push(createRemoveUpdate(root, sourcePath));
 
+      // Calculate the adjusted destination path after removal
+      let adjustedDestinationPath = adjustPathAfterRemoval(
+        root,
+        sourcePath,
+        destinationPath,
+      );
+
       // Get the destination node after the source removal
       const rootAfterRemoval = updateTree(root, updates);
-
-      // Removing the source can collapse a split above the destination, which
-      // changes every path through it, so look for the destination node itself
-      // first. It's only rebuilt (and not found) when it contained the source.
-      let adjustedDestinationPath =
-        findPathToNode(rootAfterRemoval, destinationNode) ??
-        adjustPathAfterRemoval(sourcePath, destinationPath);
 
       // Check if the adjusted destination path is still valid
       let destinationAfterRemoval = getNodeAtPath(
@@ -486,32 +487,10 @@ export function createSwapUpdates<T extends MosaicKey>(
 }
 
 /**
- * Finds the path to `target` in `root`. Untouched subtrees keep their identity
- * through `updateTree`, and leaf keys are unique, so `===` is enough.
- */
-function findPathToNode<T extends MosaicKey>(
-  root: MosaicNode<T>,
-  target: MosaicNode<T>,
-  path: MosaicPath = [],
-): MosaicPath | null {
-  if (root === target) {
-    return path;
-  }
-  if (isSplitNode(root)) {
-    for (let i = 0; i < root.children.length; i++) {
-      const found = findPathToNode(root.children[i], target, [...path, i]);
-      if (found) {
-        return found;
-      }
-    }
-  }
-  return null;
-}
-
-/**
  * Adjusts a path after a node removal to account for index changes and structural changes
  */
-function adjustPathAfterRemoval(
+function adjustPathAfterRemoval<T extends MosaicKey>(
+  root: MosaicNode<T>,
   removedPath: MosaicPath,
   targetPath: MosaicPath,
 ): MosaicPath {
@@ -525,9 +504,10 @@ function adjustPathAfterRemoval(
     return [];
   }
 
-  // Check if the target path is in the same parent as the removed path
-  const removedParentPath = removedPath.slice(0, -1);
-  const targetParentPath = targetPath.slice(0, -1);
+  // Check if the target path goes through the removed node's parent
+  const depth = removedPath.length - 1;
+  const removedParentPath = removedPath.slice(0, depth);
+  const targetParentPath = targetPath.slice(0, depth);
 
   // If they don't share the same parent path prefix, no adjustment needed
   if (!isEqual(removedParentPath, targetParentPath)) {
@@ -535,22 +515,20 @@ function adjustPathAfterRemoval(
   }
 
   // If they share the same parent, we need to consider structural changes
-  const removedIndex = removedPath[removedPath.length - 1];
-  const targetIndex = targetPath[targetPath.length - 1];
+  const removedIndex = removedPath[depth];
+  const targetIndex = targetPath[depth];
 
   if (typeof removedIndex === 'number' && typeof targetIndex === 'number') {
-    // Special case: if the parent is a 2-child split, removing one child
-    // will cause the parent to be replaced by the remaining child
-    // In this case, we need to adjust the path by removing the parent level
-
-    // We can't easily determine this without the actual tree structure,
-    // so we'll handle this in the calling function by checking if the
-    // adjusted path is valid after the removal
+    // A 2-child split is replaced by its remaining child, so its level goes away
+    const parent = getNodeAtPath(root, removedParentPath);
+    if (isSplitNode(parent) && parent.children.length === 2) {
+      return [...removedParentPath, ...targetPath.slice(depth + 1)];
+    }
 
     if (targetIndex > removedIndex) {
       // Target index needs to be decremented
       const adjustedPath = [...targetPath];
-      adjustedPath[adjustedPath.length - 1] = targetIndex - 1;
+      adjustedPath[depth] = targetIndex - 1;
       return adjustedPath;
     }
   }
