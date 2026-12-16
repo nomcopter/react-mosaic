@@ -37,11 +37,11 @@ that produce the common ones for you.
 
 ## The update factories
 
-| Factory | What it does |
-| --- | --- |
-| `createRemoveUpdate(tree, path)` | Removes the node at `path`, collapsing its parent if needed. |
-| `createHideUpdate(tree, path)` | Temporarily hides the node at `path` (sets its split percentage to 0). |
-| `createExpandUpdate(path, percentage)` | Grows the node at `path` to take `percentage` of its parent, at every level up to the root. |
+| Factory                                                            | What it does                                                                                                               |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `createRemoveUpdate(tree, path)`                                   | Removes the node at `path`, collapsing its parent if needed.                                                               |
+| `createHideUpdate(tree, path)`                                     | Temporarily hides the node at `path` (sets its split percentage to 0).                                                     |
+| `createExpandUpdate(path, percentage)`                             | Grows the node at `path` to take `percentage` of its parent, at every level up to the root.                                |
 | `createDragToUpdates(tree, sourcePath, destinationPath, dropInfo)` | Produces the full update sequence for a drag-and-drop operation. `dropInfo` is e.g. `{ type: 'split', position: 'left' }`. |
 
 `createDragToUpdates` returns an array of updates; the others return a single
@@ -95,11 +95,9 @@ the price of one array.
 const [history, setHistory] = useState<MosaicNode<string>[]>([INITIAL]);
 const tree = history[history.length - 1];
 
-const push = (next: MosaicNode<string>) =>
-  setHistory((h) => [...h, next]);
+const push = (next: MosaicNode<string>) => setHistory((h) => [...h, next]);
 
-const undo = () =>
-  setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h));
+const undo = () => setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h));
 ```
 
 Because mosaic hands you a whole new tree on every `onChange`, this pattern

@@ -188,11 +188,11 @@ giving up drag-and-drop — that stays with the library.
 
 The customization props, ordered from least to most invasive:
 
-| Prop | What it swaps | Library keeps owning |
-|---|---|---|
-| `renderTabTitle` | Content inside each tab button | Drag, close, DnD |
-| `renderTabToolbarControls` | The right-side controls cluster (add, split, remove, …) | Drag handle, drop targets |
-| `renderTabToolbar` | The entire tab bar (escape hatch) | Nothing — you re-wire DnD yourself |
+| Prop                       | What it swaps                                           | Library keeps owning               |
+| -------------------------- | ------------------------------------------------------- | ---------------------------------- |
+| `renderTabTitle`           | Content inside each tab button                          | Drag, close, DnD                   |
+| `renderTabToolbarControls` | The right-side controls cluster (add, split, remove, …) | Drag handle, drop targets          |
+| `renderTabToolbar`         | The entire tab bar (escape hatch)                       | Nothing — you re-wire DnD yourself |
 
 Prefer the first two. `renderTabToolbar` is a last resort; opting into it
 means re-implementing tab rendering, drop targets, and drag handles.

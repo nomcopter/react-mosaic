@@ -1,5 +1,10 @@
 import React from 'react';
-import { useDrag, DragSourceMonitor, ConnectDragSource, ConnectDragPreview } from 'react-dnd';
+import {
+  useDrag,
+  DragSourceMonitor,
+  ConnectDragSource,
+  ConnectDragPreview,
+} from 'react-dnd';
 import { dropRight, isEqual } from 'lodash-es';
 import { MosaicKey, MosaicTabsNode, MosaicPath, MosaicDragType } from './types';
 import { MosaicDragItem, MosaicDropData } from './internalTypes';
@@ -77,7 +82,9 @@ export const DraggableTab = <T extends MosaicKey>({
   // Lets a quick horizontal swipe scroll the tab strip on touch screens
   React.useEffect(
     () =>
-      typeof document === 'undefined' ? undefined : trackTouchGestures(document),
+      typeof document === 'undefined'
+        ? undefined
+        : trackTouchGestures(document),
     [],
   );
 
@@ -190,7 +197,8 @@ export const DraggableTab = <T extends MosaicKey>({
 
           const [movedTab] = currentTabs.splice(tabIndex, 1);
           // Adjust insertion index if the removed tab was before the drop position
-          const adjustedInsertIndex = tabIndex < tabReorderIndex ? tabReorderIndex - 1 : tabReorderIndex;
+          const adjustedInsertIndex =
+            tabIndex < tabReorderIndex ? tabReorderIndex - 1 : tabReorderIndex;
           currentTabs.splice(adjustedInsertIndex, 0, movedTab);
 
           // Keep that tab active wherever it ended up

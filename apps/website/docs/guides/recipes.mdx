@@ -20,7 +20,10 @@ function MaximizeExample() {
   const [tree, setTree] = React.useState({
     type: 'split',
     direction: 'row',
-    children: ['a', { type: 'split', direction: 'column', children: ['b', 'c'] }],
+    children: [
+      'a',
+      { type: 'split', direction: 'column', children: ['b', 'c'] },
+    ],
   });
   const [savedTree, setSavedTree] = React.useState(null);
   const isMaximized = savedTree !== null;
@@ -81,7 +84,9 @@ function WholeTileDragExample() {
   function DragAnywhere({ children }) {
     const { mosaicWindowActions } = React.useContext(MosaicWindowContext);
     return mosaicWindowActions.connectDragSource(
-      <div style={{ height: '100%', padding: 20, cursor: 'move' }}>{children}</div>,
+      <div style={{ height: '100%', padding: 20, cursor: 'move' }}>
+        {children}
+      </div>,
     );
   }
 
@@ -90,14 +95,22 @@ function WholeTileDragExample() {
       <style>{'.no-toolbar .mosaic-window-toolbar { display: none; }'}</style>
       <Mosaic
         renderTile={(id, path) => (
-          <MosaicWindow path={path} title={id} draggable={false} renderToolbar={() => <div />}>
+          <MosaicWindow
+            path={path}
+            title={id}
+            draggable={false}
+            renderToolbar={() => <div />}
+          >
             <DragAnywhere>Drag me anywhere: {id}</DragAnywhere>
           </MosaicWindow>
         )}
         initialValue={{
           type: 'split',
           direction: 'row',
-          children: ['a', { type: 'split', direction: 'column', children: ['b', 'c'] }],
+          children: [
+            'a',
+            { type: 'split', direction: 'column', children: ['b', 'c'] },
+          ],
         }}
       />
     </div>
@@ -154,7 +167,9 @@ function SwapExample() {
           dropBehavior={dropBehavior}
           renderTile={(id, path) => (
             <MosaicWindow path={path} title={`Panel ${id}`}>
-              <div style={{ padding: 20 }}>Drag my title onto another panel</div>
+              <div style={{ padding: 20 }}>
+                Drag my title onto another panel
+              </div>
             </MosaicWindow>
           )}
           initialValue={initialLayout}

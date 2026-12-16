@@ -20,8 +20,16 @@ export class TabDragButton extends React.PureComponent<TabDragButtonProps> {
         className={classNames(
           'mosaic-default-control',
           'mosaic-tab-drag-button',
-          OptionalBlueprint.getClasses(this.context.blueprintNamespace, 'BUTTON', 'MINIMAL', 'SMALL'),
-          OptionalBlueprint.getIconClass(this.context.blueprintNamespace, 'DRAG_HANDLE_VERTICAL'),
+          OptionalBlueprint.getClasses(
+            this.context.blueprintNamespace,
+            'BUTTON',
+            'MINIMAL',
+            'SMALL',
+          ),
+          OptionalBlueprint.getIconClass(
+            this.context.blueprintNamespace,
+            'DRAG_HANDLE_VERTICAL',
+          ),
         )}
       />,
     );
