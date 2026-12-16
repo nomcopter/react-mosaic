@@ -125,6 +125,42 @@ describe('MosaicWindow drops onto a window in another split', () => {
     );
   });
 
+  it('moves a whole tab group onto a window in the row above', async () => {
+    const group = {
+      type: 'tabs' as const,
+      tabs: ['d', 'e'],
+      activeTabIndex: 0,
+    };
+    const { container, onRelease } = renderControlled({
+      type: 'split',
+      direction: 'column',
+      children: [
+        { type: 'split', direction: 'row', children: ['a', 'b'] },
+        group,
+      ],
+    });
+    await flush();
+
+    await dragAndDrop(
+      query(container, '.mosaic-tab-drag-button'),
+      query(windowTitled(container, 'b'), '.drop-target.bottom'),
+    );
+
+    expect(onRelease).toHaveBeenCalledWith(
+      expect.objectContaining({
+        direction: 'row',
+        children: [
+          'a',
+          expect.objectContaining({
+            direction: 'column',
+            children: ['b', group],
+          }),
+        ],
+      }),
+      expect.objectContaining({ type: 'drop', position: 'bottom' }),
+    );
+  });
+
   it('still ignores a drop onto a window inside the dragged one', async () => {
     const { container, onRelease } = renderControlled({
       type: 'split',
