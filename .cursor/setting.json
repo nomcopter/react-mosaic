@@ -5,7 +5,7 @@
         "Bash(npm run build:*)",
         "Bash(npm install:*)",
         "Bash(npm run:*)",
-        "Bash(npx eslint:*)",
+        "Bash(npx oxlint:*)",
         "Bash(npx nx build:*)",
         "Bash(npx nx test:*)",
         "Bash(npx nx graph)",
