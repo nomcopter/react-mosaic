@@ -343,7 +343,7 @@ export function createDragToUpdates<T extends MosaicKey>(
       );
 
       // If the adjusted path is invalid, try to find a valid alternative
-      if (!destinationAfterRemoval) {
+      if (destinationAfterRemoval == null) {
         // Try progressively shorter paths to find a valid parent
         for (let i = adjustedDestinationPath.length - 1; i >= 0; i--) {
           const shorterPath = adjustedDestinationPath.slice(0, i);
@@ -351,7 +351,7 @@ export function createDragToUpdates<T extends MosaicKey>(
             rootAfterRemoval,
             shorterPath,
           );
-          if (nodeAtShorterPath) {
+          if (nodeAtShorterPath != null) {
             adjustedDestinationPath = shorterPath;
             destinationAfterRemoval = nodeAtShorterPath;
             break;
@@ -359,13 +359,13 @@ export function createDragToUpdates<T extends MosaicKey>(
         }
 
         // If we still can't find a valid path, fall back to root
-        if (!destinationAfterRemoval) {
+        if (destinationAfterRemoval == null) {
           adjustedDestinationPath = [];
           destinationAfterRemoval = rootAfterRemoval;
         }
       }
 
-      if (!destinationAfterRemoval) {
+      if (destinationAfterRemoval == null) {
         console.error(
           'Could not find valid destination after removing source from:',
           sourcePath,

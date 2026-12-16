@@ -340,7 +340,7 @@ export class InternalMosaicWindow<T extends MosaicKey> extends React.Component<
         : 'column';
 
     const currentNode = getNodeAtPath(root, path);
-    if (!currentNode) {
+    if (currentNode == null) {
       throw new Error('Current node could not be found.');
     }
 

@@ -103,6 +103,10 @@ describe('mosaicUtilities', () => {
       expect(getNodeAtPath(NARY_FALSY_TREE, [0])).to.equal(0);
       expect(getNodeAtPath(NARY_FALSY_TREE, [1])).to.equal('');
     });
+    it('should get a falsy root', () => {
+      expect(getNodeAtPath(0, [])).to.equal(0);
+      expect(getNodeAtPath('', [])).to.equal('');
+    });
   });
 
   describe('getAndAssertNodeAtPathExists', () => {
