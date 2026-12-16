@@ -23,7 +23,7 @@ jobs:
       - name: Install Node
         uses: actions/setup-node@v6
         with:
-          node-version: '24' # trusted publishing needs npm 11.5.1+, Node 22 ships npm 10
+          node-version-file: '.node-version'
           registry-url: https://registry.npmjs.org/
           cache: 'npm'
 
